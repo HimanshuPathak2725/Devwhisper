@@ -39,7 +39,20 @@ def preprocess_query(query: str) -> str:
         return ""
 
     query = re.sub(r"\s+", " ", query).strip()
-    query = re.sub(r'^[^\w\s()_.\-]+|[^\w\s()_.\-]+$', "", query).strip()
+    allowed_edge_chars = set("_().- ")
+    start = 0
+    end = len(query)
+
+    while start < end and not (
+        query[start].isalnum() or query[start] in allowed_edge_chars
+    ):
+        start += 1
+    while end > start and not (
+        query[end - 1].isalnum() or query[end - 1] in allowed_edge_chars
+    ):
+        end -= 1
+
+    query = query[start:end].strip()
     return query
 
 
